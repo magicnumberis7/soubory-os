@@ -1,1 +1,203 @@
-<h1>Sirka soubory<h1>
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Veselé Vánoce a šťastný nový rok!</title>
+    <style>
+        /* Základní nastavení a vánoční pozadí */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: radial-gradient(circle at center, #1a472a 0%, #0d2616 100%);
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Hlavní karta s přáním */
+        .card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 215, 0, 0.4);
+            border-radius: 20px;
+            padding: 40px 30px;
+            max-width: 550px;
+            width: 85%;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            z-index: 10;
+        }
+
+        h1 {
+            color: #ffd700;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 10px rgba(255, 215, 0, 0.3);
+        }
+
+        .tree {
+            font-size: 4rem;
+            margin: 10px 0;
+            animation: glow 2s infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 10px #ffd700; }
+            to { text-shadow: 0 0 25px #ff4d4d, 0 0 35px #ffd700; }
+        }
+
+        p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #f0f0f0;
+        }
+
+        /* Odpočet */
+        .countdown {
+            background: rgba(179, 0, 0, 0.7);
+            border: 1px solid #ffd700;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 25px 0;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        /* Tlačítko */
+        button {
+            background-color: #d42426;
+            color: white;
+            border: 2px solid #ffd700;
+            padding: 12px 28px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: transform 0.2s, background-color 0.2s;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background-color: #b31b1d;
+            transform: scale(1.05);
+        }
+
+        /* Skryté přání */
+        #secret-message {
+            display: none;
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(255, 215, 0, 0.15);
+            border-radius: 10px;
+            color: #ffd700;
+            font-style: italic;
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Sněhové vločky */
+        .snowflake {
+            position: absolute;
+            top: -20px;
+            color: #ffffff;
+            user-select: none;
+            pointer-events: none;
+            z-index: 1;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(105vh);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div class="tree">🎄</div>
+        <h1>Krásné Vánoce!</h1>
+        <p>Přejeme vám klidné prožití vánočních svátků, bohatého Ježíška a mnoho zdraví, štěstí a úspěchů v novém roce.</p>
+        
+        <div class="countdown" id="countdown">
+            Načítám odpočet do Štědrého dne...
+        </div>
+
+        <button onclick="openGift()">🎁 Rozbalit vánoční vzkaz</button>
+
+        <div id="secret-message">
+            „Ať pod stromečkem najdete nejen krásné dárky, ale především pohodu, úsměv a čas strávený s těmi, které máte nejraději.“ ✨
+        </div>
+    </div>
+
+    <script>
+        // Funkce pro zobrazení skrytého přání
+        function openGift() {
+            const msg = document.getElementById('secret-message');
+            msg.style.display = 'block';
+        }
+
+        // Odpočet do 24. prosince
+        function updateCountdown() {
+            const now = new Date();
+            let year = now.getFullYear();
+            let christmas = new Date(year, 11, 24); // Měsíce jsou 0-11 (11 = prosinec)
+
+            // Pokud už je po 24. prosinci, počítáme do příštího roku
+            if (now.getMonth() === 11 && now.getDate() > 24) {
+                christmas = new Date(year + 1, 11, 24);
+            }
+
+            const diff = christmas - now;
+
+            if (now.getMonth() === 11 && now.getDate() === 24) {
+                document.getElementById('countdown').innerText = "✨ Dnes je Štědrý den! Šťastné a veselé! ✨";
+                return;
+            }
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const minutes = Math.floor((diff / 1000 / 60) % 60);
+
+            document.getElementById('countdown').innerText = 
+                `Do Štědrého dne zbývá: ${days} dní, ${hours} hod a ${minutes} min`;
+        }
+
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // Generování sněhových vloček
+        function createSnowflake() {
+            const snowflake = document.createElement('div');
+            snowflake.classList.add('snowflake');
+            snowflake.innerText = '❄';
+            snowflake.style.left = Math.random() * 100 + 'vw';
+            snowflake.style.fontSize = (Math.random() * 15 + 10) + 'px';
+            snowflake.style.opacity = Math.random() * 0.7 + 0.3;
+            
+            const duration = Math.random() * 5 + 4; // 4 až 9 sekund
+            snowflake.style.animationDuration = duration + 's';
+
+            document.body.appendChild(snowflake);
+
+            setTimeout(() => {
+                snowflake.remove();
+            }, duration * 1000);
+        }
+
+        setInterval(createSnowflake, 200);
+    </script>
+</body>
+</html>
